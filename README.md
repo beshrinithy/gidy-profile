@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gidy Profile Page Replica - Full-Stack Challenge
 
-## Getting Started
+This project is a high-fidelity, full-stack replica of the Gidy.ai Profile Page, built to demonstrate end-to-end development capabilities from database design to pixel-perfect UI implementation.
 
-First, run the development server:
+## Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The application is built using a modern, scalable architecture:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Frontend:** Next.js 15 (App Router), React, Tailwind CSS, TypeScript
+- **Backend:** Next.js API Routes (RESTful API)
+- **Database:** PostgreSQL (Neon Serverless)
+- **ORM:** Prisma
+- **AI Integration:** OpenAI API
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Setup Instructions
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Follow these steps to run the project locally:
 
-## Learn More
+1. **Install dependencies:**
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   npm install
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. **Configure Environment Variables:**
+   Create a `.env` file in the root directory and add your database and OpenAI keys:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```env
+   DATABASE_URL="postgresql://user:password@host:port/db_name?sslmode=require"
+   OPENAI_API_KEY="your-openai-api-key"
+   ```
 
-## Deploy on Vercel
+3. **Push the Database Schema:**
+   Sync the Prisma schema with your PostgreSQL database:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   ```bash
+   npx prisma db push
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. **Seed the Database (Optional):**
+   Populate the database with initial profile data so the UI isn't empty:
+
+   ```bash
+   npx ts-node --compiler-options "{\"module\":\"CommonJS\"}" prisma/seed.ts
+   ```
+
+5. **Run the Development Server:**
+   Start the Next.js server:
+
+   ```bash
+   npm run dev
+   ```
+
+6. **View the Application:**
+   Open your browser and navigate to exactly: `http://localhost:3000/profile`
+
+---
+## Project Overview
+
+This project is a full-stack replica of the Gidy.ai Profile Page built as part of a technical challenge.  
+It demonstrates how a modern web application can integrate a responsive frontend, RESTful backend APIs, and a relational database to manage complex profile data such as skills, experience, education, and certifications.
+
+The goal was to reproduce the original UI while implementing real data persistence and adding innovative features that enhance the user experience.
+
+## Core Features
+
+- Profile page UI replicated from Gidy.ai
+- Data fetched from a PostgreSQL database using Prisma
+- Fully editable profile via a modal-based edit interface
+- Editable sections for:
+  - Basic profile information
+  - Skills
+  - Experience
+  - Education
+  - Certifications
+- Persistent data updates through REST API endpoints
+- Responsive layout for desktop and mobile
+- Dark mode support
+
+## Innovation Features (The "Edge")
+
+To go above and beyond a standard CRUD application, I implemented two robust "Edge" innovations that add genuine product value:
+
+### 1. Real-time Skill Endorsement System
+
+**Feature:** Users can click a "Star" icon on any skill to endorse it. The count increments immediately in the UI and persists directly to the database via a dedicated API endpoint (`POST /api/skills/{id}/endorse`).
+**Why I chose this:** A profile shouldn't just be static text. By allowing peer endorsements, it transforms a standard list of skills into an interactive, community-driven credential system. It adds credibility to the user and gamifies the profile experience.
+
+### 2. AI-Powered Professional Bio Generator
+
+**Feature:** Inside the "Edit Profile" modal, users can click "✨ Generate Bio with AI". The system securely calls OpenAI via the backend API, utilizing the user's existing Name, Title, Skills, and Career Vision to instantly write a polished, professional summary.
+**Why I chose this:** Writing a compelling professional bio is notoriously difficult for most users and slows down profile completion rates. By leveraging AI to remove this friction, the application helps users onboard faster and elevates the overall quality of profiles on the platform.
+
+---
+
+### Key Capabilities Included
+
+- **Pixel-perfect UI:** Matches the provided Gidy.ai screenshots, including nested layouts (Career vision, Experience, Education) and fully functioning dropdowns.
+- **RESTful API:** Robust `GET` and `PUT` endpoints to handle fetching and safely updating deeply nested array relations.
+- **Dark Mode:** A flawless dark theme implemented using Tailwind `dark:` variants across all components.
+- **Production Ready:** Implements distinct loading states, missing avatar fallbacks, and strict TypeScript compliance.

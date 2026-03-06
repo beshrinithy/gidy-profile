@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id             Int             @id @default(autoincrement())
+  name           String
+  title          String
+  location       String
+  bio            String
+  email          String
+  profilePicture String?
+  resumeUrl      String?
+  githubLink     String?
+  linkedinLink   String?
+  careerVision   String
+  currentRole    String
+  growthSpace    String
+  inspiredBy     String
+  league         String
+  rank           Int
+  points         Int
+  skills         Skill[]
+  experience     Experience[]
+  education      Education[]
+  certifications Certification[]
+}
+
+model Skill {
+  id           Int     @id @default(autoincrement())
+  name         String
+  endorsements Int     @default(0)
+  profile      Profile @relation(fields: [profileId], references: [id])
+  profileId    Int
+}
+
+model Experience {
+  id        Int     @id @default(autoincrement())
+  jobTitle  String
+  company   String
+  startDate String
+  endDate   String
+  profile   Profile @relation(fields: [profileId], references: [id])
+  profileId Int
+}
+
+model Education {
+  id          Int     @id @default(autoincrement())
+  degree      String
+  institution String
+  startDate   String
+  endDate     String
+  profile     Profile @relation(fields: [profileId], references: [id])
+  profileId   Int
+}
+
+model Certification {
+  id              Int     @id @default(autoincrement())
+  name            String
+  provider        String
+  certificateLink String
+  date            String
+  profile         Profile @relation(fields: [profileId], references: [id])
+  profileId       Int
+}
